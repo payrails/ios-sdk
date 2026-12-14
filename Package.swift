@@ -5,8 +5,8 @@
 // rewrites them on every release. Everything else is reviewed here, in the source repo.
 import PackageDescription
 
-let version = "3.4.0"
-let checksum = "eee303822966123da71fe9410be5dff2d091e9b9c6ca81f20b60af1af438aba3"
+let version = "3.5.0"
+let checksum = "54e5aa41583fc42ce73cece8eb7fc72bf83d20c54fe785f2d89b5f546118c4aa"
 let repository = "payrails/ios-sdk"
 
 let package = Package(
