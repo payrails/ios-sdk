@@ -85,7 +85,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 - New how-to guide for running a merchant check before authorization, plus an explanation of the gate in Concepts, full API reference entries, and troubleshooting for the block and timeout cases. Documented `PayrailsPayPalButtonDelegate` and `PayrailsApplePayButtonDelegate`, which were previously reference placeholders.
-- Rewrote `docs/internal/releasing.md` for the binary release pipeline: one version source (`Payrails/Classes/Public/Version.swift`), the four release scripts, the per-repo tag formats, the toolchain contract, and artifact immutability. Removed CocoaPods install and troubleshooting content from the quick start, README, API reference, troubleshooting guide, architecture doc, and merchant usage guide.
 
 ### Upgrade notes
 - `AuthorizationFailureReason` gains a case. Exhaustive `switch` statements over it without a `default` will need the new case added.
@@ -187,7 +186,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Payrails.api(...)` is now public — merchants can call `deleteInstrument` and `updateInstrument` directly
 - `onThreeDSecureChallenge` callback now fires on `PayrailsCardPaymentButtonDelegate` during 3DS flows
 - Structured documentation: `docs/public/` (8 merchant-facing docs) following the Divio documentation system
-- `/release-sdk` Claude skill for automated release preparation
 - `CHANGELOG.md` following Keep a Changelog format
 
 ### Changed
