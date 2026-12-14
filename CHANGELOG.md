@@ -111,7 +111,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `AuthorizationFailure` struct — payload passed to `onAuthorizeFailed(_:failure:)` on every delegate protocol. Carries `code: AuthorizationFailureReason` (discriminator), `message: String` (backend detail or generic fallback — never nil), and `rawError: Error?` (the underlying error when one exists). Flat `{ code, message, rawError }` shape, matching the Web SDK's `onFailed` payload. (ONB-739)
 - `AuthorizationFailureReason` enum — string-raw-valued discriminator on `AuthorizationFailure.code`. Four cases mirror the Web SDK 1:1: `.authorizationError` ("AUTHORIZATION_ERROR"), `.authenticationError` ("AUTHENTICATION_ERROR"), `.userCancelled` ("USER_CANCELLED"), `.unknownError` ("UNKNOWN_ERROR"). Web's `VALIDATION_FAILED` is intentionally absent — input validation runs client-side before submission. (ONB-739)
-- `SessionExpiredHandler` closure type and a new `onSessionExpired:` parameter on `Payrails.createSession(...)` (both callback and `async` overloads). The merchant supplies a closure that fetches a fresh `InitData` from their backend; the SDK invokes it when it detects the current Payrails execution is no longer reusable and swaps its internal config in place — the merchant's cached `Session` reference and any buttons / forms keep working unchanged. (ONB-739, see ADR-001)
+- `SessionExpiredHandler` closure type and a new `onSessionExpired:` parameter on `Payrails.createSession(...)` (both callback and `async` overloads). The merchant supplies a closure that fetches a fresh `InitData` from their backend; the SDK invokes it when it detects the current Payrails execution is no longer reusable and swaps its internal config in place — the merchant's cached `Session` reference and any buttons / forms keep working unchanged. (ONB-739)
 - `OnPayResult.pending` case for the backend-pending-execution path. Surfaced when the backend returns `pending` with `actionRequired: nil` (no 3DS, no redirect — execution still live and may settle later). Routed to merchants via `onAuthorizePending(_:)`. (ONB-739)
 - Concurrent backend polling during 3DS — a background poll task now runs alongside the WebView so the SDK can resolve payments even when the WebView's redirect chain stalls. A single-shot `claimTerminal()` NSLock arbitrates between WebView URL signals and polling signals so exactly one path reports the outcome. (ONB-739)
 - User-dismiss detection on the 3DS WebView via `UIAdaptivePresentationControllerDelegate.presentationControllerDidDismiss(_:)`. After a 3-attempt × 1s confirmation poll for a real backend terminal, an unresolved dismiss surfaces as `OnPayResult.authorizationFailed(.userCancelled)` and triggers the `onSessionExpired` refresh. (ONB-739)
@@ -123,7 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sessions left in `authorizePending` after the user abandons a 3DS challenge are now refreshed automatically by the SDK via the merchant's `onSessionExpired` closure. The merchant's `Session` reference and cached buttons / forms keep working — only the underlying execution changes. If no closure was supplied at `createSession`, the SDK logs a warning at init and the next payment attempt fails naturally against the dead execution. (ONB-739)
 
 ### Removed
-- **Breaking:** `onSessionExpired(_:)` delegate method on `PayrailsCardPaymentButtonDelegate`, `PayrailsCardPaymentFormDelegate`, `PayrailsStoredInstrumentPaymentButtonDelegate`, and `GenericRedirectPaymentButtonDelegate` is gone. Session refresh moved from a per-button delegate callback to a Session-init closure (see Added). Merchants who implemented the delegate method should remove it and supply the closure to `createSession` instead. (ONB-739, see ADR-001 — driven by review feedback from @kumaraksi on PR #78)
+- **Breaking:** `onSessionExpired(_:)` delegate method on `PayrailsCardPaymentButtonDelegate`, `PayrailsCardPaymentFormDelegate`, `PayrailsStoredInstrumentPaymentButtonDelegate`, and `GenericRedirectPaymentButtonDelegate` is gone. Session refresh moved from a per-button delegate callback to a Session-init closure (see Added). Merchants who implemented the delegate method should remove it and supply the closure to `createSession` instead. (ONB-739 — driven by review feedback)
 
 > ⚠️ **Breaking change:** Existing merchants who conform to any of the four card/redirect delegate protocols must update their `onAuthorizeFailed` signature to take `failure: AuthorizationFailure` instead of no payload. See `docs/public/quick-start.md` for the new switch pattern.
 
@@ -139,7 +139,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 - `docs/public/sdk-api-reference.md` no longer publicly documents `OnPayResult`; the public surface is the `createSession(with:onSessionExpired:)` constructor plus the delegate API (`onAuthorizeSuccess`, `onAuthorizeFailed(_:failure:)`, `onAuthorizePending`). `AuthorizationFailure` and `AuthorizationFailureReason` are documented as the failure payload and discriminator. (ONB-739)
-- ADR-001 captures the design rationale for moving from a per-button `onSessionExpired` delegate to the refresh-closure pattern. (ONB-739)
+- Design rationale for moving from a per-button `onSessionExpired` delegate to the refresh-closure pattern. (ONB-739)
 
 ## [1.28.0] - 2026-04-22
 
@@ -186,7 +186,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `Payrails.api(...)` is now public — merchants can call `deleteInstrument` and `updateInstrument` directly
 - `onThreeDSecureChallenge` callback now fires on `PayrailsCardPaymentButtonDelegate` during 3DS flows
-- Structured documentation: `docs/public/` (8 merchant-facing docs) and `docs/internal/` (7 contributor docs) following the Divio documentation system
+- Structured documentation: `docs/public/` (8 merchant-facing docs) following the Divio documentation system
 - `/release-sdk` Claude skill for automated release preparation
 - `CHANGELOG.md` following Keep a Changelog format
 
