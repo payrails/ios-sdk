@@ -5,6 +5,11 @@ All notable changes to the Payrails iOS SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.1] - 2026-12-15
+
+### Changed
+- Requires `ios-cse` 2.0.2. `PayrailsCSEClient.encryptCardData(card:)` now fills in `holderReference` from the client init data when the card leaves it out, the same as the Android SDK, so you no longer need to pass it. A value you set is kept.
+
 ## [3.5.0] - 2026-12-14
 
 ### Added
