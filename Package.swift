@@ -5,8 +5,8 @@
 // rewrites them on every release. Everything else is reviewed here, in the source repo.
 import PackageDescription
 
-let version = "3.5.0"
-let checksum = "54e5aa41583fc42ce73cece8eb7fc72bf83d20c54fe785f2d89b5f546118c4aa"
+let version = "3.5.1"
+let checksum = "be82285e9396edb67e6646bc321586d304eb252b0df44ad2a155d11125a63262"
 let repository = "payrails/ios-sdk"
 
 let package = Package(
@@ -22,7 +22,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/paypal/paypalcheckout-ios", from: "1.0.0"),
-        .package(url: "https://github.com/payrails/ios-cse.git", from: "2.0.1")
+        .package(url: "https://github.com/payrails/ios-cse.git", from: "2.0.2")
     ],
     targets: [
         .binaryTarget(
