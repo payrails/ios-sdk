@@ -21,7 +21,6 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/paypal/paypalcheckout-ios", from: "1.0.0"),
         .package(url: "https://github.com/payrails/ios-cse.git", from: "2.0.2")
     ],
     targets: [
